@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { FirebaseError } from 'firebase/app';
 import { router } from 'expo-router';
 import { authErrorMessage, signIn, signUp } from '../src/lib/auth';
@@ -28,7 +28,11 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.container}
+    >
       <TextInput
         style={styles.input}
         placeholder="Email"
@@ -59,12 +63,12 @@ export default function LoginScreen() {
       >
         <Text style={[styles.buttonText, styles.secondaryText]}>Create account</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 12 },
+  container: { padding: 16, gap: 12 },
   input: {
     borderWidth: 1,
     borderColor: '#ccc',

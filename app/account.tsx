@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { Redirect } from 'expo-router';
 import { useAuth } from '../src/context/AuthContext';
 import { signOutUser } from '../src/lib/auth';
@@ -28,9 +28,13 @@ export default function AccountScreen() {
 
   if (status === 'loading') {
     return (
-      <View style={styles.container}>
+      <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.container}
+    >
         <Text>Checking sign-in</Text>
-      </View>
+      </ScrollView>
     );
   }
 
@@ -39,18 +43,22 @@ export default function AccountScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.container}
+    >
       <Text style={styles.text}>Signed in as {user.email}</Text>
       {minutesLeft !== null && <Text style={styles.text}>Token expires in {minutesLeft} min</Text>}
       <Pressable style={styles.button} onPress={() => signOutUser()}>
         <Text style={styles.buttonText}>Sign out</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 12 },
+  container: { padding: 16, gap: 12 },
   text: { fontSize: 16 },
   button: {
     minHeight: 44,
