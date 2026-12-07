@@ -9,9 +9,13 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
-import EventRow from '../../src/components/EventRow';
+import { EventRow } from '../../src/components/EventRow';
 import { useEvents } from '../../src/hooks/useEvents';
 import { useSavedIds } from '../../src/hooks/useSavedIds';
+
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
 
 export default function EventsScreen() {
   const { savedIds, toggleSaved } = useSavedIds();
@@ -73,8 +77,8 @@ export default function EventsScreen() {
         <EventRow
           event={item}
           saved={savedIds.includes(item.id)}
-          onPress={() => router.push(`/events/${item.id}`)}
-          onToggleSaved={() => toggleSaved(item.id)}
+          onOpen={openEvent}
+          onToggleSaved={toggleSaved}
         />
       )}
       ListEmptyComponent={<Text style={styles.empty}>No events match</Text>}
