@@ -18,7 +18,6 @@ type EventRowProps = {
 
 // memo: skip the render when every prop is the same as last time.
 export const EventRow = memo(function EventRow({ event, saved, onOpen, onToggleSaved }: EventRowProps) {
-  console.log('render EventRow', event.id);
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} layout={LinearTransition}>
       <Swipeable
