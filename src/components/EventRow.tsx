@@ -21,6 +21,7 @@ export default function EventRow({
   onPress,
   onToggleSaved,
 }: EventRowProps) {
+  console.log('render EventRow', event.id);
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} layout={LinearTransition}>
       <Swipeable
